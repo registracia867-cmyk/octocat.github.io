@@ -1,0 +1,231 @@
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    background: #1a140c;
+    font-family: 'Inter', sans-serif;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+}
+
+#gameCanvas:active {
+    cursor: grabbing;
+}
+
+.font-display {
+    font-family: 'Rubik', sans-serif;
+}
+
+.glass-hud {
+    background: rgba(24, 18, 12, 0.76);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(251, 191, 36, 0.34);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.bee-btn {
+    background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
+    color: #1C1308;
+    box-shadow: 0 4px 0 #B45309, 0 10px 20px rgba(245, 158, 11, 0.35);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    cursor: pointer;
+}
+
+.bee-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #B45309, 0 14px 24px rgba(245, 158, 11, 0.48);
+}
+
+.bee-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #B45309, 0 4px 10px rgba(245, 158, 11, 0.3);
+}
+
+.bee-btn:disabled, .net-btn:disabled, .boss-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.net-btn {
+    background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 #075985, 0 10px 20px rgba(2, 132, 199, 0.35);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    cursor: pointer;
+}
+
+.net-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.net-btn:active:not(:disabled) {
+    transform: translateY(2px);
+}
+
+.boss-btn {
+    background: linear-gradient(180deg, #FB7185 0%, #DC2626 100%);
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 #991B1B, 0 10px 20px rgba(220, 38, 38, 0.38);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    cursor: pointer;
+}
+
+.boss-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.boss-btn:active:not(:disabled) {
+    transform: translateY(2px);
+}
+
+.dark-btn {
+    background: rgba(28, 21, 14, 0.84);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: #FEF3C7;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+    transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    cursor: pointer;
+}
+
+.dark-btn:hover {
+    transform: translateY(-1px);
+    border-color: #FBBF24;
+}
+
+.dark-btn:active {
+    transform: translateY(2px);
+}
+
+.dark-btn.active-toggle {
+    border-color: #34D399;
+    background: rgba(6, 78, 59, 0.74);
+    color: #A7F3D0;
+}
+
+.bee-input {
+    background: rgba(15, 11, 7, 0.78);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: #FEF3C7;
+    outline: none;
+    transition: border-color 0.2s ease;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.bee-input:focus {
+    border-color: #FBBF24;
+}
+
+@keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 18px rgba(251, 191, 36, 0.45); }
+    50% { box-shadow: 0 0 34px rgba(251, 191, 36, 0.9); }
+}
+
+.nectar-full-glow {
+    animation: pulseGold 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseDanger {
+    0%, 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.5); transform: scale(1); }
+    50% { box-shadow: 0 0 30px rgba(239, 68, 68, 0.95); transform: scale(1.03); }
+}
+
+.danger-badge {
+    background: rgba(127, 29, 29, 0.9);
+    border: 1px solid rgba(248, 113, 113, 0.85);
+    animation: pulseDanger 0.75s ease-in-out infinite;
+}
+
+.event-badge {
+    background: linear-gradient(90deg, rgba(180, 83, 9, 0.92), rgba(217, 119, 6, 0.92));
+    border: 1px solid rgba(253, 224, 71, 0.85);
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.45);
+}
+
+#damageVignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+    background: radial-gradient(circle, rgba(220, 38, 38, 0) 45%, rgba(220, 38, 38, 0.65) 100%);
+    opacity: 0;
+    transition: opacity 0.18s ease-out;
+}
+
+#damageVignette.flash {
+    opacity: 1;
+}
+
+#webVignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 24;
+    background: radial-gradient(circle, rgba(226, 232, 240, 0) 40%, rgba(226, 232, 240, 0.52) 100%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+#webVignette.active {
+    opacity: 1;
+}
+
+/* ========================================================= */
+/* АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА (ПОРТРЕТ И АЛЬБОМ)      */
+/* ========================================================= */
+#mobileControlsLeft,
+#mobileControlsRight {
+    display: none;
+}
+
+body.is-mobile #mobileControlsLeft,
+body.is-mobile #mobileControlsRight {
+    display: flex;
+}
+
+body.is-mobile #desktopHints {
+    display: none !important;
+}
+
+body.is-mobile #hudLayer {
+    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+}
+
+body.is-mobile .mobile-compact {
+    padding: 6px 10px !important;
+    border-radius: 14px !important;
+}
+
+body.is-mobile .mobile-hide-label {
+    display: none !important;
+}
+
+body.is-mobile #playersPanel {
+    top: auto;
+    bottom: 165px;
+    right: 10px;
+    width: 155px;
+    padding: 8px;
+}
+
+#joystickBase {
+    touch-action: none;
+}
